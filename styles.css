@@ -2442,6 +2442,14 @@ a.channel-item:hover {
     grid-template-columns: 1fr;
   }
 
+  .hero-grid {
+    gap: 32px;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+
   .features-grid,
   .portfolio-grid,
   .steps-grid,
