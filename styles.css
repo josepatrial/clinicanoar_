@@ -452,6 +452,27 @@ section[data-view].active-view {
   color: var(--primary);
 }
 
+.trust-link {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--bg-mint);
+  border: 1px solid #99f6e4;
+  color: var(--primary);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.trust-link:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.trust-link:hover svg {
+  color: #ffffff;
+}
+
 /* Hero Laptop + Smartphone Mockup */
 .hero-visual {
   position: relative;
