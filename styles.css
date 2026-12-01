@@ -211,24 +211,25 @@ ul {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  height: 84px;
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 13px;
   font-family: var(--font-display);
   color: var(--text);
 }
 
 .logo-mark {
   flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(13, 148, 136, 0.22));
   transition: transform 0.25s ease;
 }
 
 .logo-clinica:hover .logo-mark {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .logo-wordmark {
@@ -238,13 +239,13 @@ ul {
 }
 
 .logo-title {
-  font-size: 1.38rem;
+  font-size: 1.72rem;
   font-weight: 800;
   letter-spacing: -0.03em;
 }
 
 .logo-title strong {
-  color: #0b2538;
+  color: #071a2b;
   font-weight: 800;
 }
 
@@ -255,12 +256,31 @@ ul {
 
 .logo-tagline {
   font-family: var(--font-sans);
-  font-size: 0.56rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--text-muted);
-  margin-top: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #334155;
+  margin-top: 5px;
   text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .header-inner {
+    height: 74px;
+  }
+
+  .logo-mark {
+    width: 44px;
+    height: 44px;
+  }
+
+  .logo-title {
+    font-size: 1.38rem;
+  }
+
+  .logo-tagline {
+    font-size: 0.54rem;
+  }
 }
 
 .logo-clinica--dark {
