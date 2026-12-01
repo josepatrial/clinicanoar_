@@ -45,6 +45,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const initialView = window.location.hash.replace("#", "") || "inicio";
   showView(initialView, false);
 
+  // Back to Top button in footer
+  const backToTopBtn = document.getElementById("backToTop");
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
   // 1. Mobile Navigation Toggle
   const menuToggle = document.getElementById("menuToggle");
   const nav = document.getElementById("nav");
