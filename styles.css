@@ -225,11 +225,55 @@ ul {
 .logo-mark {
   flex-shrink: 0;
   filter: drop-shadow(0 4px 10px rgba(13, 148, 136, 0.22));
+  animation: logoHeartbeat 2.4s ease-in-out infinite;
   transition: transform 0.25s ease;
 }
 
+.logo-ecg {
+  stroke-dasharray: 72;
+  stroke-dashoffset: 0;
+  animation: ecgPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes logoHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 4px 10px rgba(13, 148, 136, 0.22));
+  }
+  14% {
+    transform: scale(1.07);
+    filter: drop-shadow(0 6px 16px rgba(20, 184, 166, 0.42));
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.045);
+    filter: drop-shadow(0 5px 14px rgba(20, 184, 166, 0.35));
+  }
+  58% {
+    transform: scale(1);
+    filter: drop-shadow(0 4px 10px rgba(13, 148, 136, 0.22));
+  }
+}
+
+@keyframes ecgPulse {
+  0%, 100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  45% {
+    stroke-dashoffset: -72;
+    opacity: 0.85;
+  }
+  50% {
+    stroke-dashoffset: 72;
+    opacity: 0.85;
+  }
+}
+
 .logo-clinica:hover .logo-mark {
-  transform: scale(1.05);
+  transform: scale(1.08);
 }
 
 .logo-wordmark {
