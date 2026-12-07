@@ -2231,10 +2231,21 @@ a.channel-item:hover {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 0.9fr 1fr 1.35fr;
-  gap: 40px;
+  grid-template-columns: 1.25fr 0.78fr 0.88fr 1.18fr 1.32fr;
+  gap: 28px;
   padding-bottom: 44px;
   border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.footer-office-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.footer-maps-link {
+  color: #5eead4 !important;
+  font-weight: 600;
 }
 
 .footer-brand p {
@@ -2321,6 +2332,31 @@ a.channel-item:hover {
   letter-spacing: 0.04em;
   color: #5eead4;
   margin-right: 6px;
+}
+
+.footer-trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 8px;
+}
+
+.footer-trust-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.1);
+  border: 1px solid rgba(45, 212, 191, 0.25);
 }
 
 .footer-bottom {

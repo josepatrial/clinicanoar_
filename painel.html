@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Apresentação Comercial | Clínica no Ar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="painel.css" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <svg class="brand-svg" width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="loginLogoGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#064E3B" />
+              <stop offset="55%" stop-color="#0D9488" />
+              <stop offset="100%" stop-color="#14B8A6" />
+            </linearGradient>
+          </defs>
+          <path d="M49.2 21.9C45.7 15.8 39.2 12 32 12C20.95 12 12 20.95 12 32C12 43.05 20.95 52 32 52C35.2 52 38.2 51.25 40.9 49.9"
+            stroke="url(#loginLogoGrad)" stroke-width="9.5" stroke-linecap="round" />
+          <path d="M43.5 47.8L49.2 42.1" stroke="#0D9488" stroke-width="9.5" stroke-linecap="round" />
+          <path d="M18 32H24.5L27.5 23.5L32 40.5L35.8 27.5L38.5 32H46" stroke="#0D9488" stroke-width="3.2"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <h1><strong>Clínica</strong> <span>no Ar</span></h1>
+          <p>Painel de Apresentação Comercial</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="login-form" autocomplete="off">
+        <div class="field">
+          <label for="loginUser">Usuário ou E-mail</label>
+          <input type="text" id="loginUser" placeholder="patrial" required />
+        </div>
+        <div class="field">
+          <label for="loginPass">Senha de Acesso</label>
+          <input type="password" id="loginPass" placeholder="••••••••" required />
+        </div>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-full">Entrar no Painel</button>
+      </form>
+
+      <div class="login-footer">
+        <span>Acesso restrito • Grupo Patrial Soluções</span>
+        <a href="index.html">← Voltar ao site</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Panel App -->
+  <div class="panel-app hidden" id="panelApp">
+    <!-- Top Header -->
+    <header class="panel-header no-print">
+      <div class="panel-header-left">
+        <a href="index.html" class="header-site-btn">← Site Público</a>
+        <div class="header-divider"></div>
+        <svg class="brand-svg" width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M49.2 21.9C45.7 15.8 39.2 12 32 12C20.95 12 12 20.95 12 32C12 43.05 20.95 52 32 52C35.2 52 38.2 51.25 40.9 49.9"
+            stroke="#14B8A6" stroke-width="9.5" stroke-linecap="round" />
+          <path d="M43.5 47.8L49.2 42.1" stroke="#5EEAD4" stroke-width="9.5" stroke-linecap="round" />
+          <path d="M18 32H24.5L27.5 23.5L32 40.5L35.8 27.5L38.5 32H46" stroke="#5EEAD4" stroke-width="3.2"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <strong>Clínica no Ar • Painel Comercial</strong>
+          <span id="sessionInfo">Conectado</span>
+        </div>
+        <div class="mode-switcher">
+          <button type="button" class="mode-btn active" data-mode="presentation">Apresentação (9 Slides)</button>
+          <button type="button" class="mode-btn" data-mode="contract">Elaborar Contrato</button>
+        </div>
+      </div>
+
+      <div class="panel-header-actions">
+        <button type="button" class="btn btn-ghost" id="copyClientLinkBtn">Copiar Link do Cliente</button>
+        <button type="button" class="btn btn-ghost" id="copyWhatsAppBtn">Copiar p/ WhatsApp</button>
+        <button type="button" class="btn btn-outline" id="printPdfBtn">Exportar PDF</button>
+        <button type="button" class="btn btn-primary" id="fullscreenBtn">Apresentar Tela Cheia</button>
+        <button type="button" class="btn btn-danger-ghost" id="logoutBtn">Sair</button>
+      </div>
+    </header>
+
+    <!-- Workspace Grid -->
+    <main class="panel-workspace">
+      <!-- Left: Sidebar -->
+      <aside class="panel-sidebar no-print">
+        <div class="sidebar-tabs">
+          <button type="button" class="tab-btn active" data-tab="editorTab">Configurar Apresentação</button>
+          <button type="button" class="tab-btn" data-tab="logTab">Histórico &amp; Log (<span id="logCount">0</span>)</button>
+        </div>
+
+        <!-- Tab 1: Editor -->
+        <div class="tab-content active" id="editorTab">
+          <div class="sidebar-top-actions">
+            <span class="helper-hint">Tudo atualiza ao vivo nos 7 slides ao lado.</span>
+            <div class="mini-actions-group">
+              <button type="button" class="mini-btn" id="newProposalBtn">Resetar</button>
+              <button type="button" class="btn btn-primary btn-xs" id="saveCurrentBtn">Salvar Atual</button>
+            </div>
+          </div>
+
+          <form id="proposalForm" class="proposal-form">
+            <div class="form-section-title">1. Dados do Cliente / Clínica</div>
+            <div class="field">
+              <label for="clientName">Nome da Clínica ou Médico(a) *</label>
+              <input type="text" id="clientName" value="Clínica Vida & Saúde" required />
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="clientResponsible">Responsável (Dr./Dra.)</label>
+                <input type="text" id="clientResponsible" value="Dra. Camila Mendes" />
+              </div>
+              <div class="field">
+                <label for="clientSpecialty">Especialidade / Segmento</label>
+                <input type="text" id="clientSpecialty" value="Dermatologia & Estética" />
+              </div>
+              <div class="field">
+                <label for="clientReg">CRM / CRO / RQE</label>
+                <input type="text" id="clientReg" value="CRM-SP 145.890" />
+              </div>
+              <div class="field">
+                <label for="clientCity">Cidade / Estado</label>
+                <input type="text" id="clientCity" value="São Paulo - SP" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="clientObjective">Objetivo / Diagnóstico</label>
+              <textarea id="clientObjective" rows="3">Projeto completo de posicionamento digital médico: criação de site exclusivo com identidade visual sob medida, textos éticos conforme o CFM, otimização para aparecer nas buscas do Google da região e integração direta com WhatsApp.</textarea>
+            </div>
+
+            <div class="form-section-title">2. Prévia Exclusiva ("Seu Site Aqui" + QR Code)</div>
+            <div class="field">
+              <label for="previewUrl">Domínio / Link da Prévia ("Seu Site Aqui" + QR Code)</label>
+              <input type="text" id="previewUrl" value="https://www.clinicanoar.com.br" placeholder="Ex: www.suaclinica.com.br" />
+            </div>
+
+            <div class="form-section-title">3. Equipe Responsável &amp; Comercial</div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="commercialName">Analista Comercial</label>
+                <input type="text" id="commercialName" value="Camila Patrial" />
+              </div>
+              <div class="field">
+                <label for="commercialEmail">E-mail Comercial</label>
+                <input type="email" id="commercialEmail" value="atendimento@clinicanoar.com.br" />
+              </div>
+              <div class="field">
+                <label for="commercialPhone">WhatsApp Comercial</label>
+                <input type="text" id="commercialPhone" value="(43) 99166-8376" />
+              </div>
+              <div class="field">
+                <label for="supportName">Analista Técnico / Suporte</label>
+                <input type="text" id="supportName" value="José Patrial" />
+              </div>
+            </div>
+
+            <div class="form-section-title">4. Escopo, Investimento &amp; Prazo</div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="planName">Solução / Plano</label>
+                <select id="planName">
+                  <option value="Site Institucional Médico Completo">Site Institucional Médico Completo</option>
+                  <option value="Landing Page de Alta Conversão">Landing Page de Alta Conversão</option>
+                  <option value="Portal Clínica Multidisciplinar">Portal Clínica Multidisciplinar</option>
+                  <option value="Projeto Sob Medida Personalizado">Projeto Sob Medida Personalizado</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="deliveryTime">Prazo de Entrega</label>
+                <input type="text" id="deliveryTime" value="Até 7 dias úteis" />
+              </div>
+              <div class="field">
+                <label for="proposalValue">Investimento Total</label>
+                <input type="text" id="proposalValue" value="R$ 1.890,00" />
+              </div>
+              <div class="field">
+                <label for="paymentTerms">Condição de Pagamento</label>
+                <input type="text" id="paymentTerms" value="10% OFF no PIX ou até 12x" />
+              </div>
+              <div class="field">
+                <label for="monthlyFee">Incluso / Manutenção</label>
+                <input type="text" id="monthlyFee" value="Incluso domínio .com.br, hospedagem, segurança, backup e atualizações contínuas" />
+              </div>
+              <div class="field">
+                <label for="validityDays">Validade da Proposta</label>
+                <input type="text" id="validityDays" value="7 dias corridos" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Itens Inclusos (aparecem nos slides)</label>
+              <div class="checklist-grid" id="scopeChecklist">
+                <label class="check-item"><input type="checkbox" value="Design Sob Medida" checked /> Design Sob Medida</label>
+                <label class="check-item"><input type="checkbox" value="SEO & Google Negócios" checked /> SEO &amp; Google Negócios</label>
+                <label class="check-item"><input type="checkbox" value="100% Mobile First" checked /> Mobile First</label>
+                <label class="check-item"><input type="checkbox" value="Botão WhatsApp Estratégico" checked /> WhatsApp Direto</label>
+                <label class="check-item"><input type="checkbox" value="Conformidade CFM & LGPD" checked /> CFM &amp; LGPD</label>
+                <label class="check-item"><input type="checkbox" value="Domínio .com.br & Hospedagem" checked /> Domínio .com.br &amp; Hospedagem</label>
+                <label class="check-item"><input type="checkbox" value="Segurança SSL, Backup & Atualizações Contínuas" checked /> Segurança, Backup &amp; Atualizações</label>
+                <label class="check-item"><input type="checkbox" value="Patrial Clinic AI (24h)" /> Patrial Clinic AI</label>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 2: History & Audit Log -->
+        <div class="tab-content" id="logTab">
+          <div class="log-block">
+            <div class="log-header">
+              <h4>Propostas Salvas</h4>
+            </div>
+            <div id="savedProposalsList" class="saved-list"></div>
+          </div>
+
+          <div class="log-block">
+            <div class="log-header">
+              <h4>Log de Atividades</h4>
+              <button type="button" class="btn-link" id="clearLogBtn">Limpar log</button>
+            </div>
+            <div id="auditLogList" class="audit-list"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right: 7 Slides Preview -->
+      <section class="slides-viewport">
+        <div class="slides-heading no-print">
+          <strong>Pré-visualização do Material (9 Slides)</strong>
+          <span>Preencha os dados ao lado — todos os slides atualizam ao vivo com o padrão Clínica no Ar.</span>
+        </div>
+
+        <div class="slides-deck" id="slidesDeck">
+          <!-- SLIDE 1: CAPA EXECUTIVA -->
+          <article class="slide-card" data-slide="1">
+            <div class="slide-topbar">
+              <div class="slide-brand">
+                <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M49.2 21.9C45.7 15.8 39.2 12 32 12C20.95 12 12 20.95 12 32C12 43.05 20.95 52 32 52C35.2 52 38.2 51.25 40.9 49.9"
+                    stroke="#14B8A6" stroke-width="9.5" stroke-linecap="round" />
+                  <path d="M43.5 47.8L49.2 42.1" stroke="#5EEAD4" stroke-width="9.5" stroke-linecap="round" />
+                  <path d="M18 32H24.5L27.5 23.5L32 40.5L35.8 27.5L38.5 32H46" stroke="#5EEAD4" stroke-width="3.2"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div>
+                  <strong>Clínica no Ar</strong>
+                  <span>PRESENÇA DIGITAL PARA A SAÚDE</span>
+                </div>
+              </div>
+              <div class="slide-badges">
+                <span class="s-badge teal">Atendimento Brasil Todo</span>
+                <span class="s-badge amber" id="s1Validity">Prazo da proposta: 7 dias corridos</span>
+              </div>
+            </div>
+
+            <div class="slide1-split">
+              <div class="slide1-main">
+                <span class="slide-eyebrow">Apresentação &amp; Proposta Comercial</span>
+                <h1>Posicionamento Digital de Alto Padrão para <span class="text-teal" id="s1ClientName">Clínica Vida &amp; Saúde</span></h1>
+                <p class="slide-lead" id="s1Objective"></p>
+                <div class="slide-tags" id="s1Tags"></div>
+              </div>
+
+              <aside class="slide1-dossier">
+                <div class="dossier-head">Ficha do Atendimento</div>
+                <div class="dossier-item">
+                  <span>PREPARADO PARA</span>
+                  <strong id="s1PreparedFor">Dra. Camila Mendes</strong>
+                  <small id="s1RegCity">CRM-SP 145.890 • São Paulo - SP</small>
+                </div>
+                <div class="dossier-item">
+                  <span>ANALISTA COMERCIAL</span>
+                  <strong id="s1Commercial">Camila Patrial</strong>
+                  <small id="s1CommercialEmail">atendimento@clinicanoar.com.br</small>
+                </div>
+                <div class="dossier-item">
+                  <span>PROJETO &amp; SUPORTE</span>
+                  <strong id="s1Support">José Patrial</strong>
+                  <small id="s1Date"></small>
+                </div>
+                <div class="dossier-item highlight">
+                  <span>WHATSAPP COMERCIAL</span>
+                  <strong class="text-teal" id="s1Phone">(43) 99166-8376</strong>
+                </div>
+              </aside>
+            </div>
+
+            <div class="slide-footer">
+              <span>Pertence ao <strong>Grupo Patrial Soluções</strong> • www.patrialsolucoes.com.br</span>
+              <span>Slide 1 / 9</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 2: SEU SITE AQUI + PRÉVIA AO VIVO + QR CODE -->
+          <article class="slide-card" data-slide="2">
+            <div class="slide-header-sm">
+              <span class="slide-eyebrow">Prévia Exclusiva • Modelo Sem Compromisso</span>
+              <span class="slide-num">Slide 2 / 9</span>
+            </div>
+
+            <div class="slide2-head">
+              <h2>Seu site pronto para navegar <span class="text-teal">antes de fechar negócio</span></h2>
+              <p class="slide2-desc">Explore a prévia ao vivo abaixo ou aponte a câmera do celular para testar a experiência mobile na hora.</p>
+            </div>
+
+            <div class="slide2-stage">
+              <div class="slide2-browser">
+                <div class="slide2-browser-bar">
+                  <div class="b-dots"><span></span><span></span><span></span></div>
+                  <div class="b-url" id="s2BrowserUrl">https://www.clinicanoar.com.br</div>
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="b-open-btn" id="s2OpenTabBtn">Abrir site ↗</a>
+                </div>
+                <div class="slide2-img-wrap">
+                  <img src="assets/slide2-preview.jpg" alt="Prévia do site médico em notebook e celular" />
+                </div>
+              </div>
+
+              <aside class="slide2-side-qr">
+                <span class="qr-badge">Acesso Mobile</span>
+                <div class="qr-img-box">
+                  <div id="s2QrCanvas" class="qr-canvas-wrap"></div>
+                  <img id="s2QrImg" alt="QR Code da Prévia" width="136" height="136" class="hidden" />
+                </div>
+                <strong>Teste no seu celular</strong>
+                <p>Aponte a câmera para o QR Code ou acesse:</p>
+                <a href="#" target="_blank" rel="noopener noreferrer" id="s2PreviewLink">https://www.clinicanoar.com.br</a>
+                <div class="qr-features">
+                  <span>✓ Layout Exclusivo</span>
+                  <span>✓ 100% Responsivo</span>
+                </div>
+              </aside>
+            </div>
+
+            <div class="slide-footer">
+              <span>Clínica no Ar • Primeiro você visualiza o projeto, depois negociamos</span>
+              <span>Slide 2 / 9</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 3: IMPORTÂNCIA DE TER UM SITE -->
+          <article class="slide-card" data-slide="3">
+            <div class="slide-header-sm">
+              <span class="slide-eyebrow">Diagnóstico Digital</span>
+              <span class="slide-num">Slide 3 / 9</span>
+            </div>
+
+            <h2>Por que um <span class="text-teal">site médico próprio</span> é indispensável hoje?</h2>
+            <p class="slide-sub">9 em cada 10 pacientes pesquisam o nome do especialista antes de agendar. Sem um site à altura, você perde autoridade logo no primeiro clique.</p>
+
+            <div class="pillars-3">
+              <div class="pillar-card">
+                <div class="pillar-top-bar"></div>
+                <span class="pillar-num">01 • Credibilidade</span>
+                <h3>Autoridade que Valida seu Nome</h3>
+                <p>Apresente sua trajetória, CRM/RQE e diferenciais em um ambiente próprio — transmitindo segurança antes mesmo da primeira consulta.</p>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-top-bar"></div>
+                <span class="pillar-num">02 • Disponibilidade</span>
+                <h3>Consultório Aberto 24 Horas</h3>
+                <p>Ao contrário das redes sociais, seu site não depende de algoritmo: especialidades, exames e localização ficam sempre acessíveis.</p>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-top-bar"></div>
+                <span class="pillar-num">03 • Conversão</span>
+                <h3>Do Interesse ao Agendamento</h3>
+                <p>Jornada pensada para responder dúvidas essenciais e conduzir o paciente direto para o WhatsApp da sua equipe.</p>
+              </div>
+            </div>
+
+            <div class="slide-footer">
+              <span>Comunicação Médica Ética • 100% alinhada às normas do CFM</span>
+              <span>Slide 3 / 9</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 4: SITE NA BIO DO INSTAGRAM -->
+          <article class="slide-card" data-slide="4">
+            <div class="slide-header-sm">
+              <span class="slide-eyebrow">Instagram + Site Próprio</span>
+              <span class="slide-num">Slide 4 / 9</span>
+            </div>
+
+            <h2>O poder de ter o <span class="text-teal">seu site na bio do Instagram</span></h2>
+            <p class="slide-sub">Quem chega pelo seu conteúdo já está interessado. Um site exclusivo na bio transforma curiosidade em confiança imediata.</p>
+
+            <div class="bio-showcase-layout">
+              <div class="bio-mock-card">
+                <span class="bio-mock-label">Na prática • Sua Bio</span>
+                <div class="bio-link-pill">🌐 suaclinica.com.br</div>
+                <p>Em vez de um link genérico, o paciente acessa sua marca própria com foto, especialidades, endereço e botão direto de agendamento.</p>
+              </div>
+
+              <div class="google-grid">
+                <div class="google-item">
+                  <strong>Primeira Impressão Premium</strong>
+                  <p>Posicionamento visual sofisticado que diferencia você da maioria dos perfis da sua região.</p>
+                </div>
+                <div class="google-item">
+                  <strong>Menos Perguntas Repetitivas</strong>
+                  <p>Convênios, endereço, horários e tratamentos já ficam claros antes da mensagem no WhatsApp.</p>
+                </div>
+                <div class="google-item">
+                  <strong>Pacientes Mais Qualificados</strong>
+                  <p>Quem lê sua página chega à recepção já convencido do valor do seu atendimento.</p>
+                </div>
+                <div class="google-item">
+                  <strong>Ativo Digital de Longo Prazo</strong>
+                  <p>Todo tráfego da bio fortalece o seu domínio no Google, construindo patrimônio digital próprio.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide-footer">
+              <span>O Instagram gera atenção • O seu site consolida autoridade</span>
+              <span>Slide 4 / 9</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 5: COMPARATIVO CONCORRÊNCIA VS CLÍNICA NO AR -->
+          <article class="slide-card" data-slide="5">
+            <div class="slide-header-sm">
+              <span class="slide-eyebrow">Por que escolher nosso modelo</span>
+              <span class="slide-num">Slide 5 / 9</span>
+            </div>
+
+            <h2>Mercado Tradicional <span class="text-teal">vs</span> Clínica no Ar</h2>
+            <p class="slide-sub">Eliminamos as dores mais comuns de quem contrata um site: prazos longos, compra no escuro e falta de foco na área médica.</p>
+
+            <div class="compare-grid compare-vs-wrap">
+              <div class="compare-col compare-bad">
+                <div class="compare-head">Modelo Tradicional</div>
+                <ul>
+                  <li><span>✕</span> Investimento exigido antes de visualizar o projeto</li>
+                  <li><span>✕</span> Estruturas genéricas adaptadas de outros segmentos</li>
+                  <li><span>✕</span> Pouca atenção ao SEO local e Google Negócios</li>
+                  <li><span>✕</span> Prazos extensos de entrega (30 a 60 dias)</li>
+                  <li><span>✕</span> Comunicação sem foco específico na área da saúde</li>
+                </ul>
+              </div>
+
+              <div class="vs-badge" aria-hidden="true">VS</div>
+
+              <div class="compare-col compare-good">
+                <div class="compare-head">Clínica no Ar • Grupo Patrial</div>
+                <ul>
+                  <li><span>✓</span> <strong>Prévia real primeiro</strong> — você aprova antes de fechar</li>
+                  <li><span>✓</span> Design exclusivo e editorial para médicos e clínicas</li>
+                  <li><span>✓</span> Estrutura pronta para Google &amp; Google Negócios</li>
+                  <li><span>✓</span> Site publicado e no ar em até <strong>7 dias úteis</strong></li>
+                  <li><span>✓</span> Comunicação ética (CFM/LGPD) + suporte Segunda a Sábado</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="slide-footer">
+              <span>Modelo Risco Zero • Primeiro você vê como fica, depois negociamos</span>
+              <span>Slide 5 / 9</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 6: POSICIONAMENTO NO GOOGLE -->
+          <article class="slide-card" data-slide="6">
+            <div class="slide-header-sm">
+              <span class="slide-eyebrow">Visibilidade &amp; SEO Local</span>
+              <span class="slide-num">Slide 6 / 9</span>
+            </div>
+
+            <h2>Seja encontrado no <span class="text-teal">Google da sua região</span></h2>
+            <p class="slide-sub">Construímos a base técnica e semântica para que pacientes buscando sua especialidade encontrem você com facilidade.</p>
+
+            <div class="google-mockup-bar">
+              <div class="gm-search">🔍 <span id="s4CitySpec">Dermatologia • São Paulo - SP</span></div>
+              <div class="gm-result">
+                <span class="gm-url">https://suaclinica.com.br</span>
+                <strong>Site Oficial • Especialista na sua Região</strong>
+                <small>★★★★★ Google Perfil da Empresa • Agendamento rápido via WhatsApp</small>
+              </div>
+            </div>
+
+            <div class="google-grid">
+              <div class="google-item">
+                <strong>SEO Médico Estruturado</strong>
+                <p>Títulos, URLs e palavras-chave alinhados à forma como os pacientes pesquisam sua especialidade.</p>
+              </div>
+              <div class="google-item">
+                <strong>Integração Google Maps</strong>
+                <p>Conexão direta com endereço, rotas e avaliações para fortalecer sua presença local.</p>
+              </div>
+              <div class="google-item">
+                <strong>Performance Mobile First</strong>
+                <p>Carregamento rápido em 4G/5G — critério essencial de ranqueamento no algoritmo do Google.</p>
+              </div>
+              <div class="google-item">
+                <strong>Segurança SSL &amp; LGPD</strong>
+                <p>Criptografia HTTPS ativa e adequação às boas práticas exigidas pelos buscadores.</p>
+              </div>
+            </div>
+
+            <div class="slide-footer">
+              <span>SEO Local + Google Negócios • Clínica no Ar</span>
+              <span>Slide 6 / 9</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 7: ESCOPO E ENTREGÁVEIS -->
+          <article class="slide-card" data-slide="7">
+            <div class="slide-header-sm">
+              <span class="slide-eyebrow">Escopo do Projeto</span>
+              <span class="slide-num">Slide 7 / 9</span>
+            </div>
+
+            <h2>Solução: <span class="text-teal" id="s5PlanName">Site Institucional Médico Completo</span></h2>
+            <p class="slide-sub">Prazo estimado de entrega: <strong id="s5Delivery">Até 7 dias úteis</strong> após aprovação dos conteúdos.</p>
+
+            <ul class="scope-cards-grid" id="s5ScopeList"></ul>
+
+            <div class="slide-footer">
+              <span>Projeto desenvolvido sob medida para <strong id="s5Client">Clínica Vida &amp; Saúde</strong></span>
+              <span>Slide 7 / 9</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 8: SOBRE A CLÍNICA NO AR -->
+          <article class="slide-card" data-slide="8">
+            <div class="slide-header-sm">
+              <span class="slide-eyebrow">Quem Somos • Grupo Patrial</span>
+              <span class="slide-num">Slide 8 / 9</span>
+            </div>
+
+            <h2>Sobre a <span class="text-teal">Clínica no Ar</span> &amp; Grupo Patrial</h2>
+            <p class="slide-sub">
+              A <strong>Clínica no Ar</strong> é a divisão especializada em saúde do <strong>Grupo Patrial Soluções</strong> — ecossistema de tecnologia e presença digital ativo desde 2022, com mais de <strong>200 clientes atendidos</strong> em todo o Brasil. Unimos design editorial médico, SEO para Google e atendimento próximo de ponta a ponta.
+            </p>
+
+            <div class="about-grid-4">
+              <div class="about-stat">
+                <strong>Desde 2022</strong>
+                <span>+200 clientes ativos no ecossistema Grupo Patrial</span>
+              </div>
+              <div class="about-stat">
+                <strong>27 UFs</strong>
+                <span>Projetos entregues para médicos e clínicas em todo o Brasil</span>
+              </div>
+              <div class="about-stat">
+                <strong>Segunda a Sábado</strong>
+                <span>Suporte humanizado, hospedagem, SSL, backup e atualizações</span>
+              </div>
+              <div class="about-stat">
+                <strong>CFM &amp; LGPD</strong>
+                <span>Comunicação ética e integração com Patrial Clinic AI</span>
+              </div>
+            </div>
+
+            <div class="about-offices">
+              <div>
+                <strong>Unidade Paraná • Sede Operacional</strong>
+                <span>Rua Aldo Claro de Oliveira, 536, Monte Verde — Santo Antônio da Platina/PR</span>
+                <small>Comercial: (43) 99166-8376 • Suporte: (43) 99170-0964</small>
+              </div>
+              <div>
+                <strong>Escritório São Paulo/SP • Atendimento Corporativo</strong>
+                <span>Av. das Nações Unidas, 14.401, Cjto 3115 — Torre C2 Tarumã • Parque da Cidade</span>
+                <small>Vila Gertrudes • CEP 04794-000 • WhatsApp: (11) 92628-3015</small>
+              </div>
+            </div>
+
+            <div class="slide-footer">
+              <span>Grupo Patrial Soluções • www.patrialsolucoes.com.br • www.patrialclinic.com • www.clinicanoar.com.br</span>
+              <span>Slide 8 / 9</span>
+            </div>
+          </article>
+
+          <!-- SLIDE 9: INVESTIMENTO & PRÓXIMOS PASSOS -->
+          <article class="slide-card" data-slide="9">
+            <div class="slide-header-sm">
+              <span class="slide-eyebrow">Proposta Comercial</span>
+              <span class="slide-num">Slide 9 / 9</span>
+            </div>
+
+            <h2>Investimento &amp; <span class="text-teal">Resumo da Contratação</span></h2>
+            <p class="slide-sub">Condições preparadas especialmente para <strong id="s7Client">Clínica Vida &amp; Saúde</strong>.</p>
+
+            <div class="s9-contract-box">
+              <div class="s9-contract-head">
+                <div>
+                  <span class="inv-label">O QUE VOCÊ ESTÁ CONTRATANDO</span>
+                  <strong id="s9PlanName">Site Institucional Médico Completo</strong>
+                </div>
+                <span class="s9-delivery-pill" id="s9Delivery">Entrega: Até 7 dias úteis</span>
+              </div>
+              <ul class="s9-scope-list" id="s9ScopeList"></ul>
+            </div>
+
+            <div class="investment-hero">
+              <div>
+                <span class="inv-label">INVESTIMENTO TOTAL DO PROJETO</span>
+                <strong class="inv-price" id="s7Price">R$ 1.890,00</strong>
+                <span class="inv-terms" id="s7Terms">10% OFF no PIX ou até 12x</span>
+                <span class="inv-monthly" id="s7Monthly">Incluso domínio .com.br, hospedagem, segurança, backup e atualizações contínuas</span>
+              </div>
+              <div class="inv-validity">
+                <span>VALIDADE DA PROPOSTA</span>
+                <strong id="s7Validity">7 dias corridos</strong>
+              </div>
+            </div>
+
+            <div class="next-steps-row">
+              <div><span>1. Aprovação</span><small>Você valida a prévia e o escopo</small></div>
+              <div><span>2. Personalização</span><small>Ajustes finais de textos e fotos</small></div>
+              <div><span>3. Publicação</span><small>Site no ar com SSL &amp; Google</small></div>
+            </div>
+
+            <div class="slide-footer">
+              <span>© 2026 Clínica no Ar é Grupo Patrial • Design Sob Medida • SEO &amp; Google Negócios • Segurança SSL &amp; Backup</span>
+              <span>Slide 9 / 9</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Contract Builder Workspace -->
+    <main class="contract-workspace hidden" id="contractWorkspace">
+      <aside class="panel-sidebar no-print">
+        <div class="tab-content active" style="display:block;">
+          <div class="sidebar-top-actions">
+            <span class="helper-hint">Dados puxados da apresentação + campos jurídicos.</span>
+            <button type="button" class="mini-btn" id="syncFromPresentationBtn">Sincronizar</button>
+          </div>
+
+          <form id="contractForm" class="proposal-form">
+            <div class="form-section-title">1. Dados do Contratante</div>
+            <div class="field">
+              <label for="cContractorName">Nome Completo ou Razão Social *</label>
+              <input type="text" id="cContractorName" value="Clínica Vida & Saúde Ltda" required />
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="cDocNumber">CPF ou CNPJ *</label>
+                <input type="text" id="cDocNumber" placeholder="00.000.000/0001-00" />
+              </div>
+              <div class="field">
+                <label for="cRegNumber">CRM / CRO / RQE</label>
+                <input type="text" id="cRegNumber" value="CRM-SP 145.890" />
+              </div>
+              <div class="field">
+                <label for="cRepName">Representante Legal</label>
+                <input type="text" id="cRepName" value="Dra. Camila Mendes" />
+              </div>
+              <div class="field">
+                <label for="cContactPhone">WhatsApp / Telefone</label>
+                <input type="text" id="cContactPhone" placeholder="(11) 99999-9999" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cAddress">Endereço Completo do Contratante</label>
+              <input type="text" id="cAddress" placeholder="Rua, nº, Bairro, Cidade/UF, CEP" />
+            </div>
+
+            <div class="form-section-title">2. Objeto, Prazo &amp; Valores</div>
+            <div class="field">
+              <label for="cObjectTitle">Objeto do Contrato</label>
+              <input type="text" id="cObjectTitle" value="Desenvolvimento de Site Institucional Médico Completo, SEO Local e Presença Digital" />
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="cValue">Valor Total</label>
+                <input type="text" id="cValue" value="R$ 1.890,00" />
+              </div>
+              <div class="field">
+                <label for="cPayment">Forma de Pagamento</label>
+                <input type="text" id="cPayment" value="10% OFF no PIX ou até 12x no cartão" />
+              </div>
+              <div class="field">
+                <label for="cDelivery">Prazo de Entrega</label>
+                <input type="text" id="cDelivery" value="Até 7 dias úteis" />
+              </div>
+              <div class="field">
+                <label for="cMaintenance">Manutenção / Hospedagem</label>
+                <input type="text" id="cMaintenance" value="Incluso domínio .com.br, hospedagem, SSL, backup e atualizações contínuas" />
+              </div>
+            </div>
+
+            <div class="form-section-title">3. Contratada &amp; Foro</div>
+            <div class="field">
+              <label for="cUnit">Unidade Contratada</label>
+              <select id="cUnit">
+                <option value="parana">Unidade Paraná — Santo Antônio da Platina/PR</option>
+                <option value="sp">Escritório São Paulo/SP — Parque da Cidade</option>
+              </select>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="cForum">Foro / Comarca</label>
+                <input type="text" id="cForum" value="Santo Antônio da Platina/PR" />
+              </div>
+              <div class="field">
+                <label for="cSignDate">Data do Contrato</label>
+                <input type="text" id="cSignDate" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cExtraClauses">Cláusulas / Observações Adicionais</label>
+              <textarea id="cExtraClauses" rows="2" placeholder="Ex: Inclui 2 rodadas de ajustes visuais sem custo adicional..."></textarea>
+            </div>
+
+            <div class="field-grid">
+              <button type="button" class="btn btn-outline-dark" id="copyContractBtn">Copiar Texto</button>
+              <button type="button" class="btn btn-primary" id="printContractBtn">Gerar PDF Contrato</button>
+            </div>
+          </form>
+        </div>
+      </aside>
+
+      <section class="contract-preview-wrap">
+        <article class="contract-doc" id="contractDoc">
+          <div class="contract-header">
+            <div class="doc-brand">
+              <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M49.2 21.9C45.7 15.8 39.2 12 32 12C20.95 12 12 20.95 12 32C12 43.05 20.95 52 32 52C35.2 52 38.2 51.25 40.9 49.9"
+                  stroke="#0D9488" stroke-width="9.5" stroke-linecap="round" />
+                <path d="M43.5 47.8L49.2 42.1" stroke="#14B8A6" stroke-width="9.5" stroke-linecap="round" />
+                <path d="M18 32H24.5L27.5 23.5L32 40.5L35.8 27.5L38.5 32H46" stroke="#064E3B" stroke-width="3.2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <div>
+                <strong>Clínica no Ar • Grupo Patrial Soluções</strong>
+                <span>Contrato de Prestação de Serviços Digitais</span>
+              </div>
+            </div>
+            <span class="contract-code" id="docContractCode">CONT-2026-001</span>
+          </div>
+
+          <h2 class="contract-title">CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE DESENVOLVIMENTO E PRESENÇA DIGITAL</h2>
+
+          <div class="contract-body">
+            <p><strong>CONTRATANTE:</strong> <span id="vContractorName">Clínica Vida &amp; Saúde Ltda</span>, inscrito(a) no CPF/CNPJ sob o nº <span id="vDocNumber">_____________________</span>, registro profissional <span id="vRegNumber">CRM-SP 145.890</span>, neste ato representado(a) por <span id="vRepName">Dra. Camila Mendes</span>, telefone/WhatsApp <span id="vPhone">________________</span>, com endereço em <span id="vAddress">____________________________________________</span>.</p>
+
+            <p><strong>CONTRATADA:</strong> <strong>CLÍNICA NO AR / GRUPO PATRIAL SOLUÇÕES</strong>, <span id="vUnitAddress">com sede operacional na Rua Aldo Claro de Oliveira, 536, Monte Verde — Santo Antônio da Platina/PR, atendimento comercial (43) 99166-8376</span>, portal oficial <strong>www.clinicanoar.com.br</strong> e <strong>www.patrialsolucoes.com.br</strong>.</p>
+
+            <h3>CLÁUSULA 1ª — DO OBJETO</h3>
+            <p>O presente contrato tem como objeto a prestação de serviços especializados em <strong id="vObject">Desenvolvimento de Site Institucional Médico Completo, SEO Local e Presença Digital</strong>, contemplando os seguintes entregáveis:</p>
+            <ul class="contract-scope-list" id="vContractScope"></ul>
+
+            <h3>CLÁUSULA 2ª — DO PRAZO DE ENTREGA E APROVAÇÃO</h3>
+            <p>A CONTRATADA compromete-se a entregar a versão final do projeto em <strong id="vDelivery">Até 7 dias úteis</strong> a contar da aprovação da prévia visual e do envio completo das informações, textos e imagens pelo CONTRATANTE.</p>
+
+            <h3>CLÁUSULA 3ª — DO INVESTIMENTO E CONDIÇÕES DE PAGAMENTO</h3>
+            <p>Pelos serviços descritos na Cláusula 1ª, o CONTRATANTE pagará à CONTRATADA o valor total de <strong id="vValue">R$ 1.890,00</strong>, nas seguintes condições: <strong id="vPayment">10% OFF no PIX ou até 12x no cartão</strong>. Condições de continuidade e infraestrutura: <span id="vMaintenance">Incluso domínio .com.br, hospedagem, SSL, backup e atualizações contínuas</span>.</p>
+
+            <h3>CLÁUSULA 4ª — DAS OBRIGAÇÕES E ÉTICA MÉDICA (CFM &amp; LGPD)</h3>
+            <p>A CONTRATADA compromete-se a estruturar o site seguindo as boas práticas de segurança (certificado SSL), adequação à LGPD e respeito às diretrizes éticas de publicidade médica (CFM). O CONTRATANTE responsabiliza-se pela veracidade técnica das informações profissionais, CRM/RQE e conteúdos fornecidos.</p>
+
+            <div id="vExtraBox" class="hidden">
+              <h3>CLÁUSULA 5ª — OBSERVAÇÕES E CONDIÇÕES ADICIONAIS</h3>
+              <p id="vExtraText"></p>
+            </div>
+
+            <h3>CLÁUSULA FINAL — DO FORO</h3>
+            <p>Para dirimir quaisquer dúvidas oriundas deste instrumento, as partes elegem o foro da Comarca de <strong id="vForum">Santo Antônio da Platina/PR</strong>, com renúncia expressa a qualquer outro.</p>
+
+            <p class="contract-date-line">E por estarem assim justos e contratados, firmam o presente instrumento em <span id="vSignDate"></span>.</p>
+          </div>
+
+          <div class="contract-signatures">
+            <div class="sig-line">
+              <div class="line"></div>
+              <strong id="vSigContractor">Clínica Vida &amp; Saúde Ltda</strong>
+              <span>CONTRATANTE</span>
+            </div>
+            <div class="sig-line">
+              <div class="line"></div>
+              <strong>Clínica no Ar • Grupo Patrial Soluções</strong>
+              <span>CONTRATADA</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Fullscreen Presentation Overlay -->
+  <div class="fs-overlay hidden" id="fsOverlay">
+    <div class="fs-toolbar">
+      <div class="fs-brand">Clínica no Ar • Apresentação Comercial</div>
+      <div class="fs-controls">
+        <button type="button" class="btn btn-ghost" id="fsPrevBtn">← Anterior</button>
+        <span class="fs-counter" id="fsCounter">1 / 7</span>
+        <button type="button" class="btn btn-ghost" id="fsNextBtn">Próximo →</button>
+        <button type="button" class="btn btn-danger-ghost" id="fsExitBtn">Sair (Esc)</button>
+      </div>
+    </div>
+    <div class="fs-stage" id="fsStage"></div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="painel.js"></script>
+</body>
+</html>
